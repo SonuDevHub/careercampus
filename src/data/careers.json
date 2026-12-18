@@ -1,0 +1,14 @@
+[
+  { "id": "frontend", "name": "Frontend Developer", "summary": "Builds the pages and screens people use in the browser.",
+    "skills": { "HTML": 4, "JavaScript": 4, "React": 4 }, "interests": { "Design": 4, "Logic": 3 } },
+  { "id": "backend", "name": "Backend Developer", "summary": "Builds the servers, APIs and databases behind an app.",
+    "skills": { "JavaScript": 4, "Node.js": 4, "SQL": 4 }, "interests": { "Logic": 5, "Data": 3 } },
+  { "id": "data-analyst", "name": "Data Analyst", "summary": "Turns raw data into answers that help a team decide.",
+    "skills": { "Excel": 4, "SQL": 4, "Python": 3, "Statistics": 3 }, "interests": { "Data": 5, "Logic": 4 } },
+  { "id": "uiux", "name": "UI/UX Designer", "summary": "Designs how an app looks and how easy it is to use.",
+    "skills": { "Figma": 5, "HTML": 2, "User research": 3 }, "interests": { "Design": 5, "People": 4 } },
+  { "id": "tester", "name": "Software Tester", "summary": "Finds bugs before users do and keeps quality high.",
+    "skills": { "Test cases": 4, "Automation": 3, "SQL": 2, "JavaScript": 2 }, "interests": { "Logic": 4, "Detail": 4 } },
+  { "id": "marketer", "name": "Digital Marketer", "summary": "Brings people to a product through search, content and data.",
+    "skills": { "SEO": 4, "Content writing": 4, "Analytics": 3, "Excel": 2 }, "interests": { "People": 4, "Design": 3 } }
+]

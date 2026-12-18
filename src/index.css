@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", ui-sans-serif, sans-serif;
+
+  --color-ink: #14213d;        /* text */
+  --color-ink-soft: #4a5672;   /* secondary text */
+  --color-brand: #2457e6;      /* compass blue: actions, current level */
+  --color-brand-dark: #1a40b5;
+  --color-brand-tint: #eaf0ff;
+  --color-route: #f2a12e;      /* saffron: required level, the route ahead */
+  --color-route-tint: #fff3df;
+  --color-done: #0f9a72;       /* met, completed */
+  --color-done-tint: #e3f6ef;
+  --color-paper: #f5f7fb;
+  --color-line: #e1e6ef;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-ink; letter-spacing: -0.02em; }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--color-brand-tint); }
+}
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60; }
+@utility btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
+@utility btn-ghost { @apply btn border border-line bg-white text-ink hover:border-ink-soft; }
+@utility btn-quiet { @apply btn px-3 text-brand hover:bg-brand-tint; }
+@utility field { @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink placeholder:text-ink-soft/60 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand-tint; }
+@utility label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+@utility panel { @apply rounded-2xl border border-line bg-white; }
+@utility wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+
+/* Level picker: 0 to 5 as a row of segments */
+.levels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.levels input { position: absolute; opacity: 0; pointer-events: none; }
+.levels label { display: grid; place-items: center; height: 38px; border-radius: 10px; border: 1px solid var(--color-line); font-weight: 600; font-size: 14px; cursor: pointer; color: var(--color-ink-soft); background: #fff; transition: background .15s, color .15s, border-color .15s; }
+.levels label:hover { border-color: var(--color-brand); color: var(--color-brand); }
+.levels input:checked + label { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
+.levels input:focus-visible + label { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+
+input[type="range"].dial { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--color-brand) var(--fill, 0%), var(--color-line) var(--fill, 0%)); }
+input[type="range"].dial::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--color-brand); box-shadow: 0 1px 4px rgb(20 33 61 / .2); cursor: pointer; }
+input[type="range"].dial::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--color-brand); cursor: pointer; }
+
+/* The dotted route that joins the four steps on the landing page */
+.route-line { background-image: radial-gradient(circle, var(--color-route) 1.6px, transparent 1.8px); background-size: 12px 4px; background-repeat: repeat-x; background-position: center; }
+
+@keyframes needle { 0% { transform: rotate(-70deg); } 60% { transform: rotate(14deg); } 100% { transform: rotate(0deg); } }
+.needle { transform-origin: 50% 50%; animation: needle 1.4s cubic-bezier(.2,.8,.2,1) .2s both; }
+@media (prefers-reduced-motion: reduce) { .needle { animation: none; } * { scroll-behavior: auto !important; transition: none !important; } }
+
+details summary::-webkit-details-marker { display: none; }
